@@ -62,6 +62,16 @@ function App() {
     return true;
 });
 
+const itemsLeft = todos.filter(todo => !todo.completed).length;
+
+const clearCompleted = () => {
+  setTodos(prevTodos =>
+    prevTodos.filter(todo => !todo.completed)
+  );
+};
+
+const completedTodos = todos.filter(todo => todo.completed);
+
   return (
     <main className='min-h-screen bg-[#f5f5f5] font-[Arial,sans-serif] text-[#4d4d4d]'>
       <section className="mx-auto w-full max-w-[550px] pt-2">
@@ -71,12 +81,15 @@ function App() {
           onToggleAll={toggleAll}
           hasTodos={todos.length > 0}
         />
-        <TodoList 
+        <TodoList
           todos={filteredTodos}
           onToggleTodo={toggleTodo}
           onDeleteTodo={deleteTodo}
           filter={filter}
           onFilterChange={setFilter}
+          itemsLeft={itemsLeft}
+          onClearCompleted={clearCompleted}
+          hasCompletedTodos={completedTodos.length > 0}
         />
         <TodoFooter />
       </section>  
