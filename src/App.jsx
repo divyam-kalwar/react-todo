@@ -15,7 +15,7 @@ function App() {
       "title": title,
       "completed": false
     };
-    setTodos(prevTodos => [...todos,newTodo]);
+    setTodos((prevTodos) => [...prevTodos, newTodo]);
   }
 
   return (
@@ -23,7 +23,7 @@ function App() {
       <section className="mx-auto w-full max-w-[550px] pt-2">
         <Header />
         <TodoInput onAddTodo={addTodo}/>
-        <TodoList />
+        <TodoList todos={todos}/>
         <TodoFooter />
       </section>  
     </main>  

@@ -1,12 +1,8 @@
 import React from 'react'
 import TodoCardFooter from './TodoCardFooter';
 
-const TodoList = () => {
-    const todos = [
-        { id: 1, title: 'Learn React', completed: false },
-        { id: 2, title: 'Build TodoMVC', completed: true },
-        { id: 3, title: 'Practice Tailwind CSS', completed: false },
-    ]
+const TodoList = ({todos}) => {
+    
     return (
         <div className='mx-auto w-full min-w-[400px] bg-white shadow-md'>
 
