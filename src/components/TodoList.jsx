@@ -11,7 +11,8 @@ const TodoList = ({
     itemsLeft,
     onClearCompleted,
     hasCompletedTodos,
-    onUpdateTodo
+    onUpdateTodo,
+    hasTodos
 }) => {
 
     const [editingId, setEditingId] = useState(null);
@@ -26,17 +27,19 @@ const TodoList = ({
         }
     }, [editingId]);
 
+    if (!hasTodos) return null;
+
     return (
-        <div className="mx-auto w-full min-w-[400px] bg-white shadow-md">
+        <div className="todo-list-card mx-auto w-full bg-white shadow-md">
 
             {todos.map((todo) => (
                 <div
                     key={todo.id}
-                    className="group border-b border-gray-200"
+                    className="group"
                 >
                     {editingId === todo.id ? (
                         // EDIT MODE
-                        <div className="pl-9">
+                        <div className="border-t border-gray-200 pl-9">
                             <input
                                 ref={inputRef}
                                 type="text"
@@ -69,7 +72,7 @@ const TodoList = ({
                         </div>
                     ) : (
                         // NORMAL MODE
-                        <div className="flex items-center gap-4 px-5 py-4">
+                        <div className="flex items-center gap-5 border-t border-gray-200 px-2 py-[14px] leading-8">
                             <input
                                 type="checkbox"
                                 checked={todo.completed}
@@ -82,7 +85,7 @@ const TodoList = ({
                                     setEditingId(todo.id);
                                     setEditTitle(todo.title);
                                 }}
-                                className={`flex-1 text-2xl font-light ${
+                                className={`flex-1 text-2xl leading-8 font-light ${
                                     todo.completed
                                         ? 'text-gray-300 line-through'
                                         : 'text-[#4d4d4d]'
@@ -92,7 +95,7 @@ const TodoList = ({
                             </span>
 
                             <button
-                                className="invisible ml-auto text-3xl font-light text-[#cc9a9a] group-hover:visible hover:text-[#af5b5e]"
+                                className="invisible ml-auto text-3xl leading-8 font-light text-[#cc9a9a] group-hover:visible hover:text-[#af5b5e]"
                                 onClick={() => onDeleteTodo(todo.id)}
                             >
                                 ×

@@ -2,7 +2,7 @@ import React from 'react'
 
 const TodoCardFooter = ({ filter, onFilterChange, itemsLeft, onClearCompleted, hasCompletedTodos }) => {
   return (
-    <div className="flex items-center justify-between border-t border-gray-200 px-4 py-3 text-sm">
+    <div className="grid grid-cols-[1fr_auto_1fr] items-center border-t border-gray-200 px-4 py-[9px] text-sm">
 
         {/* Items Left */}
         <span className="text-gray-600">
@@ -10,10 +10,10 @@ const TodoCardFooter = ({ filter, onFilterChange, itemsLeft, onClearCompleted, h
         </span>
 
         {/* Filters */}
-        <div className="items-center gap-3">
+        <div className="flex items-center gap-1">
 
             <button 
-                className={`px-2 py-1 rounded cursor-pointer ${
+                className={`rounded px-2 py-0 cursor-pointer ${
                     filter === 'all'
                     ? 'border border-[#cf7d7d]'
                     : ''
@@ -24,7 +24,7 @@ const TodoCardFooter = ({ filter, onFilterChange, itemsLeft, onClearCompleted, h
             </button>
 
             <button 
-                className={`px-2 py-1 rounded cursor-pointer ${
+                className={`rounded px-2 py-0 cursor-pointer ${
                     filter === 'active'
                     ? 'border border-[#cf7d7d]'
                     : ''
@@ -35,7 +35,7 @@ const TodoCardFooter = ({ filter, onFilterChange, itemsLeft, onClearCompleted, h
             </button>
 
             <button 
-                className={`px-2 py-1 rounded cursor-pointer ${
+                className={`rounded px-2 py-0 cursor-pointer ${
                     filter === 'completed'
                     ? 'border border-[#cf7d7d]'
                     : ''
@@ -48,7 +48,7 @@ const TodoCardFooter = ({ filter, onFilterChange, itemsLeft, onClearCompleted, h
         </div>
 
         {hasCompletedTodos && (
-            <button onClick={onClearCompleted}>
+            <button className="justify-self-end" onClick={onClearCompleted}>
                 Clear Completed
             </button>
             )

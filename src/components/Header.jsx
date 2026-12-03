@@ -3,7 +3,7 @@ import React from 'react'
 const Header = () => {
   return (
     <div>
-      <h1 className='text-[#b83f45] text-[80px] text-center mb-2 w-full'>todos</h1>
+      <h1 className='mb-[42px] w-full text-center text-[80px] leading-none font-extralight text-[#b83f45]'>todos</h1>
     </div>
   )
 }

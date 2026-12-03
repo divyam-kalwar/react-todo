@@ -1,0 +1,30 @@
+.todo-list-card {
+  position: relative;
+  z-index: 0;
+}
+
+.todo-list-card::before,
+.todo-list-card::after {
+  position: absolute;
+  height: 2px;
+  border: 1px solid #d9d9d9;
+  border-top: 0;
+  background: #fff;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12);
+  content: "";
+  pointer-events: none;
+}
+
+.todo-list-card::before {
+  z-index: -1;
+  right: 4px;
+  bottom: -5px;
+  left: 4px;
+}
+
+.todo-list-card::after {
+  z-index: -2;
+  right: 8px;
+  bottom: -10px;
+  left: 8px;
+}

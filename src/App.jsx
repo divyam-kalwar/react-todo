@@ -95,8 +95,8 @@ function App() {
   };
 
   return (
-    <main className='min-h-screen bg-[#f5f5f5] font-[Arial,sans-serif] text-[#4d4d4d]'>
-      <section className="mx-auto w-full max-w-[550px] pt-2">
+    <main className='min-h-screen border-t-[3px] border-[#333] bg-[#f5f5f5] font-[Arial,sans-serif] text-[#4d4d4d]'>
+      <section className="mx-auto w-full max-w-[550px] px-4 pt-2 sm:px-0">
         <Header />
         <TodoInput 
           onAddTodo={addTodo}
@@ -113,6 +113,7 @@ function App() {
           onClearCompleted={clearCompleted}
           hasCompletedTodos={completedTodos.length > 0}
           onUpdateTodo={updateTodo}
+          hasTodos={todos.length > 0}
         />
         <TodoFooter />
       </section>  
