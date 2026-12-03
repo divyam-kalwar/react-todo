@@ -1,47 +1,118 @@
-import React from 'react'
+
+import { useEffect, useRef, useState } from 'react';
 import TodoCardFooter from './TodoCardFooter';
 
-const TodoList = ({ todos, onToggleTodo, onDeleteTodo, filter, onFilterChange, itemsLeft, onClearCompleted, hasCompletedTodos }) => {
-    
+const TodoList = ({
+    todos,
+    onToggleTodo,
+    onDeleteTodo,
+    filter,
+    onFilterChange,
+    itemsLeft,
+    onClearCompleted,
+    hasCompletedTodos,
+    onUpdateTodo
+}) => {
+
+    const [editingId, setEditingId] = useState(null);
+    const [editTitle, setEditTitle] = useState('');
+    const inputRef = useRef(null);
+
+    useEffect(() => {
+        if (editingId !== null) {
+            inputRef.current?.focus();
+            const cursorPosition = inputRef.current?.value.length ?? 0;
+            inputRef.current?.setSelectionRange(cursorPosition, cursorPosition);
+        }
+    }, [editingId]);
+
     return (
-        <div className='mx-auto w-full min-w-[400px] bg-white shadow-md'>
+        <div className="mx-auto w-full min-w-[400px] bg-white shadow-md">
 
             {todos.map((todo) => (
                 <div
                     key={todo.id}
-                    className='group flex items-center gap-4 border-b border-gray-200 px-5 py-4'>
-                    <input 
-                        type='checkbox'
-                        checked={todo.completed}
-                        className='todo-checkbox'
-                        onChange={() => onToggleTodo(todo.id)}
-                    />
+                    className="group border-b border-gray-200"
+                >
+                    {editingId === todo.id ? (
+                        // EDIT MODE
+                        <div className="pl-9">
+                            <input
+                                ref={inputRef}
+                                type="text"
+                                value={editTitle}
+                                onChange={(e) => setEditTitle(e.target.value)}
+                                onBlur={() => {
+                                    setEditingId(null);
+                                    setEditTitle('');
+                                }}
+                                className="h-[62px] w-full border border-[#cf7d7d] bg-white px-4 text-2xl font-light text-[#4d4d4d] outline-none shadow-[0_0_8px_rgba(207,125,125,0.35),0_2px_4px_rgba(0,0,0,0.2)]"
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter') {
+                                        e.currentTarget.blur();
+                                        if (editTitle.trim()) {
+                                            onUpdateTodo(todo.id, editTitle.trim());
+                                        } else {
+                                            onDeleteTodo(todo.id);
+                                        }
 
-                    <span className={`flex-1 text-2xl font-light ${todo.completed ? 
-                        'text-gray-300 line-through' 
-                        : 'text-[#4d4d4d]'
-                    }`}>
-                        {todo.title}
-                    </span>
+                                        setEditingId(null);
+                                    }
 
-                    <button 
-                        className='invisible  ml-auto text-3xl font-light text-[#e1dbdb] group-hover:visible hover:text-[#e1dbdb]'
-                        onClick={() => onDeleteTodo(todo.id)}
-                    >
-                        x
-                    </button>
+                                    if (e.key === 'Escape') {
+                                        e.currentTarget.blur();
+                                        setEditingId(null);
+                                        setEditTitle('');
+                                    }
+                                }}
+                            />
+                        </div>
+                    ) : (
+                        // NORMAL MODE
+                        <div className="flex items-center gap-4 px-5 py-4">
+                            <input
+                                type="checkbox"
+                                checked={todo.completed}
+                                className="todo-checkbox"
+                                onChange={() => onToggleTodo(todo.id)}
+                            />
+
+                            <span
+                                onDoubleClick={() => {
+                                    setEditingId(todo.id);
+                                    setEditTitle(todo.title);
+                                }}
+                                className={`flex-1 text-2xl font-light ${
+                                    todo.completed
+                                        ? 'text-gray-300 line-through'
+                                        : 'text-[#4d4d4d]'
+                                }`}
+                            >
+                                {todo.title}
+                            </span>
+
+                            <button
+                                className="invisible ml-auto text-3xl font-light text-[#cc9a9a] group-hover:visible hover:text-[#af5b5e]"
+                                onClick={() => onDeleteTodo(todo.id)}
+                            >
+                                ×
+                            </button>
+                        </div>
+                    )}
                 </div>
             ))}
 
-            <TodoCardFooter 
+
+            <TodoCardFooter
                 filter={filter}
                 onFilterChange={onFilterChange}
                 itemsLeft={itemsLeft}
                 onClearCompleted={onClearCompleted}
                 hasCompletedTodos={hasCompletedTodos}
             />
-        </div>
-    )
-}
 
-export default TodoList
+        </div>
+    );
+};
+
+export default TodoList;

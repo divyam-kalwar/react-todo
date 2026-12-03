@@ -72,17 +72,27 @@ function App() {
     }
 
     return true;
-});
+  });
 
-const itemsLeft = todos.filter(todo => !todo.completed).length;
+  const itemsLeft = todos.filter(todo => !todo.completed).length;
 
-const clearCompleted = () => {
-  setTodos(prevTodos =>
-    prevTodos.filter(todo => !todo.completed)
-  );
-};
+  const clearCompleted = () => {
+    setTodos(prevTodos =>
+      prevTodos.filter(todo => !todo.completed)
+    );
+  };
 
-const completedTodos = todos.filter(todo => todo.completed);
+  const completedTodos = todos.filter(todo => todo.completed);
+
+  const updateTodo = (id, newTitle) => {
+    setTodos(prevTodos =>
+        prevTodos.map(todo =>
+            todo.id === id
+                ? { ...todo, title: newTitle }
+                : todo
+        )
+    );
+  };
 
   return (
     <main className='min-h-screen bg-[#f5f5f5] font-[Arial,sans-serif] text-[#4d4d4d]'>
@@ -102,6 +112,7 @@ const completedTodos = todos.filter(todo => todo.completed);
           itemsLeft={itemsLeft}
           onClearCompleted={clearCompleted}
           hasCompletedTodos={completedTodos.length > 0}
+          onUpdateTodo={updateTodo}
         />
         <TodoFooter />
       </section>  
