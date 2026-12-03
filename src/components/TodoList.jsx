@@ -1,7 +1,7 @@
 import React from 'react'
 import TodoCardFooter from './TodoCardFooter';
 
-const TodoList = ({todos, onToggleTodo, onDeleteTodo}) => {
+const TodoList = ({ todos, onToggleTodo, onDeleteTodo, filter, onFilterChange }) => {
     
     return (
         <div className='mx-auto w-full min-w-[400px] bg-white shadow-md'>
@@ -33,7 +33,10 @@ const TodoList = ({todos, onToggleTodo, onDeleteTodo}) => {
                 </div>
             ))}
 
-            <TodoCardFooter />
+            <TodoCardFooter 
+                filter={filter}
+                onFilterChange={onFilterChange}
+            />
         </div>
     )
 }

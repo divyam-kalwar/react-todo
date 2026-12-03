@@ -8,6 +8,7 @@ import { v4 as uuidv4 } from 'uuid';
 
 function App() {
   const [todos, setTodos] = useState([]);
+  const [filter, setFilter] = useState('all');
 
   const addTodo = (title) => {
     const newTodo = {
@@ -49,6 +50,18 @@ function App() {
     });
   };
 
+  const filteredTodos = todos.filter(todo => {
+    if (filter === 'active') {
+        return !todo.completed;
+    }
+
+    if (filter === 'completed') {
+        return todo.completed;
+    }
+
+    return true;
+});
+
   return (
     <main className='min-h-screen bg-[#f5f5f5] font-[Arial,sans-serif] text-[#4d4d4d]'>
       <section className="mx-auto w-full max-w-[550px] pt-2">
@@ -59,9 +72,11 @@ function App() {
           hasTodos={todos.length > 0}
         />
         <TodoList 
-          todos={todos}
+          todos={filteredTodos}
           onToggleTodo={toggleTodo}
           onDeleteTodo={deleteTodo}
+          filter={filter}
+          onFilterChange={setFilter}
         />
         <TodoFooter />
       </section>  

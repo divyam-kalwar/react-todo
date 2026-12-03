@@ -1,6 +1,6 @@
 import React from 'react'
 
-const TodoCardFooter = () => {
+const TodoCardFooter = ({ filter, onFilterChange }) => {
   return (
     <div className="flex items-center justify-between border-t border-gray-200 px-4 py-3 text-sm">
 
@@ -12,15 +12,36 @@ const TodoCardFooter = () => {
       {/* Filters */}
       <div className="flex items-center gap-3">
 
-        <button className="rounded border border-[#cf7d7d] px-2 py-1">
+        <button 
+            className={`px-2 py-1 rounded cursor-pointer ${
+                filter === 'all'
+                  ? 'border border-[#cf7d7d]'
+                  : ''
+            }`}
+            onClick={() => onFilterChange('all')}
+        >
           All
         </button>
 
-        <button className="px-1 py-1 hover:text-gray-500">
+        <button 
+            className={`px-2 py-1 rounded cursor-pointer ${
+                filter === 'active'
+                  ? 'border border-[#cf7d7d]'
+                  : ''
+            }`}
+            onClick={() => onFilterChange('active')}
+        >
           Active
         </button>
 
-        <button className="px-1 py-1 hover:text-gray-500">
+        <button 
+            className={`px-2 py-1 rounded cursor-pointer ${
+                filter === 'completed'
+                  ? 'border border-[#cf7d7d]'
+                  : ''
+            }`}
+            onClick={() => onFilterChange('completed')}
+        >
           Completed
         </button>
 
