@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 import Header from './components/Header';
 import TodoInput from './components/TodoInput';
@@ -7,8 +7,20 @@ import TodoList from './components/TodoList';
 import { v4 as uuidv4 } from 'uuid';
 
 function App() {
-  const [todos, setTodos] = useState([]);
   const [filter, setFilter] = useState('all');
+
+  const [todos, setTodos] = useState(() => {
+    try {
+      const savedTodos = localStorage.getItem('todos');
+      return savedTodos ? JSON.parse(savedTodos) : [];
+    } catch {
+        return [];
+    }
+  });
+
+  useEffect(() => {
+      localStorage.setItem('todos', JSON.stringify(todos));
+  }, [todos]);
 
   const addTodo = (title) => {
     const newTodo = {
