@@ -1,16 +1,19 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
+import Header from './components/Header';
+import TodoInput from './components/TodoInput';
+import TodoFooter from './components/TodoFooter';
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
-    <>
-      
-    </>
+    <main className='min-h-screen bg-[#f5f5f5] text-[#4d4d4d]'>
+      <section className="mx-auto w-full max-w-[550px] pt-2">
+        <Header />
+        <TodoInput />
+        <TodoFooter />
+      </section>  
+    </main>  
   )
 }
 
