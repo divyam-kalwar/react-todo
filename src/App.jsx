@@ -3,14 +3,27 @@ import './App.css'
 import Header from './components/Header';
 import TodoInput from './components/TodoInput';
 import TodoFooter from './components/TodoFooter';
+import TodoList from './components/TodoList';
+import { v4 as uuidv4 } from 'uuid';
 
 function App() {
+  const [todos, setTodos] = useState([]);
+
+  const addTodo = (title) => {
+    const newTodo = {
+      "id": uuidv4(),
+      "title": title,
+      "completed": false
+    };
+    setTodos(prevTodos => [...todos,newTodo]);
+  }
 
   return (
-    <main className='min-h-screen bg-[#f5f5f5] text-[#4d4d4d]'>
+    <main className='min-h-screen bg-[#f5f5f5] font-[Arial,sans-serif] text-[#4d4d4d]'>
       <section className="mx-auto w-full max-w-[550px] pt-2">
         <Header />
-        <TodoInput />
+        <TodoInput onAddTodo={addTodo}/>
+        <TodoList />
         <TodoFooter />
       </section>  
     </main>  
