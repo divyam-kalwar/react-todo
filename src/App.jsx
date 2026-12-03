@@ -18,12 +18,51 @@ function App() {
     setTodos((prevTodos) => [...prevTodos, newTodo]);
   }
 
+  const toggleTodo = (id) => {
+    setTodos(prevTodos =>
+      prevTodos.map(todo =>
+        todo.id === id
+          ? { ...todo, completed: !todo.completed }
+          : todo
+      )
+    );
+  }
+
+  const deleteTodo = (id) => {
+    setTodos(prevTodos =>
+      prevTodos.filter(todo =>
+        todo.id !== id
+      )
+    );
+  }
+
+  const toggleAll = () => {
+    setTodos(prevTodos => {
+      if (prevTodos.length === 0) return prevTodos;
+  
+      const allCompleted = prevTodos.every(todo => todo.completed);
+  
+      return prevTodos.map(todo => ({
+        ...todo,
+        completed: !allCompleted
+      }));
+    });
+  };
+
   return (
     <main className='min-h-screen bg-[#f5f5f5] font-[Arial,sans-serif] text-[#4d4d4d]'>
       <section className="mx-auto w-full max-w-[550px] pt-2">
         <Header />
-        <TodoInput onAddTodo={addTodo}/>
-        <TodoList todos={todos}/>
+        <TodoInput 
+          onAddTodo={addTodo}
+          onToggleAll={toggleAll}
+          hasTodos={todos.length > 0}
+        />
+        <TodoList 
+          todos={todos}
+          onToggleTodo={toggleTodo}
+          onDeleteTodo={deleteTodo}
+        />
         <TodoFooter />
       </section>  
     </main>  

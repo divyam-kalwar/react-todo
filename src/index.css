@@ -1,1 +1,36 @@
 @import "tailwindcss";
+
+.todo-checkbox {
+    appearance: none;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border: 1px solid #727171;
+    border-radius: 50%;
+    background-color: white;
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+  }
+  
+  .todo-checkbox::before {
+    content: "";
+    width: 9px;
+    height: 16px;
+    border: solid #5dc2af;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+  }
+  
+  .todo-checkbox:checked {
+    border-color: #5dc2af;
+  }
+  
+  .todo-checkbox:checked::before {
+    transform: rotate(45deg) scale(1);
+  }
+  
+  .todo-checkbox:focus-visible {
+    outline: 2px solid #5dc2af;
+    outline-offset: 3px;
+  }

@@ -1,7 +1,7 @@
 import React from 'react'
 import TodoCardFooter from './TodoCardFooter';
 
-const TodoList = ({todos}) => {
+const TodoList = ({todos, onToggleTodo, onDeleteTodo}) => {
     
     return (
         <div className='mx-auto w-full min-w-[400px] bg-white shadow-md'>
@@ -9,11 +9,12 @@ const TodoList = ({todos}) => {
             {todos.map((todo) => (
                 <div
                     key={todo.id}
-                    className='flex items-center gap-4 border-b border-gray-200 px-5 py-4'>
+                    className='group flex items-center gap-4 border-b border-gray-200 px-5 py-4'>
                     <input 
                         type='checkbox'
                         checked={todo.completed}
-                        onChange={() => toggleTodo(todo.id)}
+                        className='todo-checkbox'
+                        onChange={() => onToggleTodo(todo.id)}
                     />
 
                     <span className={`flex-1 text-2xl font-light ${todo.completed ? 
@@ -23,7 +24,10 @@ const TodoList = ({todos}) => {
                         {todo.title}
                     </span>
 
-                    <button className='text-2xl text-red-400'>
+                    <button 
+                        className='invisible  ml-auto text-3xl font-light text-[#e1dbdb] group-hover:visible hover:text-[#e1dbdb]'
+                        onClick={() => onDeleteTodo(todo.id)}
+                    >
                         x
                     </button>
                 </div>
